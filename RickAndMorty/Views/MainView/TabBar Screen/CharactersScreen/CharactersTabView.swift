@@ -100,6 +100,13 @@ struct CharactersTabView: View {
                 }
             }
                 .navigationTitle("\(filter == "" ? "Main" : "\(filter.capitalizingFirstLetter())") Characters ")
+                .alert("Error", isPresented: .constant(viewModel.errorMessage != nil)) {
+                    Button("OK") {
+                        viewModel.errorMessage = nil
+                    }
+                } message: {
+                    Text(viewModel.errorMessage ?? "")
+                }
         }
     }
 }

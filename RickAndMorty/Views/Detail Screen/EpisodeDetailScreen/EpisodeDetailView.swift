@@ -79,7 +79,13 @@ struct EpisodeDetailView: View {
             }.padding(10)
                 .navigationTitle(episode?.episode ?? "S01E01")
         }
-
+            .alert("Error", isPresented: .constant(charactersThisEpisode.errorMessage != nil)) {
+                Button("OK") {
+                    charactersThisEpisode.errorMessage = nil
+                }
+            } message: {
+                Text(charactersThisEpisode.errorMessage ?? "")
+            }
             .popupNavigationView(horizantalPadding: 40, show: $showPopup) {
             PopupView(selectedCharacter: selectedCharacter)
                 .navigationTitle((selectedCharacter?.name)!)

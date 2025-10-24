@@ -32,6 +32,13 @@ struct EpisodesTabView: View {
                 episodeViewModel.initialize()
             }
                 .navigationTitle("Episodes")
+                .alert("Error", isPresented: .constant(episodeViewModel.errorMessage != nil)) {
+                    Button("OK") {
+                        episodeViewModel.errorMessage = nil
+                    }
+                } message: {
+                    Text(episodeViewModel.errorMessage ?? "")
+                }
         }
     }
 }
