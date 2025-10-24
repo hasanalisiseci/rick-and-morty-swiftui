@@ -34,6 +34,13 @@ struct LocationTabView: View {
                 }
             }
                 .navigationTitle("Locations")
+                .alert("Error", isPresented: .constant(locationViewModel.errorMessage != nil)) {
+                    Button("OK") {
+                        locationViewModel.errorMessage = nil
+                    }
+                } message: {
+                    Text(locationViewModel.errorMessage ?? "")
+                }
         }
     }
 }

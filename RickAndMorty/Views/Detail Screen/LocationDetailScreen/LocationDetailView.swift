@@ -85,21 +85,27 @@ struct LocationDetailView: View {
             }.padding(10)
                 .navigationTitle(location?.name ?? "Earth (C-137)")
         }
-
-        .popupNavigationView(horizantalPadding: 40, show: $showPopup) {
-        PopupView(selectedCharacter: selectedCharacter)
-            .navigationTitle((selectedCharacter?.name)!)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button("Close") {
-                    withAnimation {
-                        showPopup.toggle()
+            .alert("Error", isPresented: .constant(residentThisLocation.errorMessage != nil)) {
+                Button("OK") {
+                    residentThisLocation.errorMessage = nil
+                }
+            } message: {
+                Text(residentThisLocation.errorMessage ?? "")
+            }
+            .popupNavigationView(horizantalPadding: 40, show: $showPopup) {
+            PopupView(selectedCharacter: selectedCharacter)
+                .navigationTitle((selectedCharacter?.name)!)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button("Close") {
+                        withAnimation {
+                            showPopup.toggle()
+                        }
                     }
                 }
             }
         }
-    }
     }
 }
 
